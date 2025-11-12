@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro To-Do Tracker | Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode">
+    <div id="app">
+
+    <div id="task-list-container" class="to-do-list card" aria-live="polite" aria-labelledby="tasks-heading">
+            <h2 id="tasks-heading" class="section-title" style="border-bottom: none; margin-bottom: 0.75rem;">To-Do Tasks</h2>
+
+            <div id="task-list" class="task-list" role="list" aria-label="Task list">
+            <div class="card" style="text-align:center;">
+                <p style="margin: 0.5rem 0; font-weight:700; color:var(--text-color);">Loading tasks...</p>
+                <p style="font-size:0.9rem; color:var(--pending-status); margin-top:0.25rem;">Your saved tasks will appear here.</p>
+            </div>
+            </div>
+
+            
+            <button
+            id="add-task-btn"
+            type="button"
+            class="btn btn-primary full-width-btn"
+            aria-label="Add new task"
+            title="Shortcut: N"
+            onclick="(function(){ const m=document.getElementById('task-modal'); if(m){ m.classList.add('active'); m.style.display='flex'; } const t=document.getElementById('modal-title'); if(t) t.innerText='Add New Task'; const f=document.getElementById('task-form'); if(f) f.reset(); const ap=document.getElementById('attachment-preview'); if(ap) ap.classList.add('hidden'); const ra=document.getElementById('remove-attachment-btn'); if(ra) ra.classList.add('hidden'); const dl=document.getElementById('delete-task-btn'); if(dl) dl.classList.add('hidden'); })()"
+            >
+            + Add New Task (N)
+            </button>
+
+            <template id="task-card-template">
+            <div class="task-card priority-Low" role="listitem" tabindex="0" aria-label="Task item">
+                <div class="task-checkbox-container">
+                <input type="checkbox" class="task-checkbox" aria-label="Mark task as done">
+                </div>
+
+                <div class="task-content">
+                <div style="display:flex; align-items:center; gap:0.75rem; justify-content:space-between;">
+                    <div style="min-width:0;">
+                    <div class="task-title" title="Task title">Task Title</div>
+
+                    <div class="task-meta" aria-hidden="true">
+                        <span class="task-deadline" title="Deadline">No deadline</span>
+                        <span class="task-category" title="Category">General</span>
+                    </div>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.5rem; min-width:120px;">
+                    <div style="display:flex; gap:0.5rem; align-items:center;">
+                        <span class="badge priority-badge-High">High</span>
+                        <span class="badge status-badge-Pending">Pending</span>
+                    </div>
+                    <small class="task-created" style="color:var(--pending-status); font-weight:600;">Created: --</small>
+                    </div>
+                </div>
+
+                <div class="task-description" style="margin-top:0.6rem;">Short description or notes about the task. This will truncate if long.</div>
+
+                
+                <div class="task-attachment" style="margin-top:0.75rem; display:flex; gap:0.5rem; align-items:center;">
+                    <img src="" alt="Attachment preview" style="max-width:84px; border-radius:8px; display:none;">
+                </div>
+                </div>
+            </div>
+            </template>
+        </div>
+
+    <div id="controls-panel" class="card">
+            <div class="header-actions" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 class="section-title" style="border-bottom: none; margin-bottom: 0;">Summary & Tools</h3>
+                
+                <button id="dark-mode-toggle" class="btn btn-secondary" title="Toggle Dark/Light Mode" aria-label="Toggle Dark Mode" aria-pressed="true">
+                    ☀️
+                </button>
+            </div>
+
+            
+            <div class="filter-group">
+                <h4 class="section-title">Task Counts</h4>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div id="stat-total" class="stat-value">0</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="stat-item">
+                        <div id="stat-pending" class="stat-value" style="color: var(--in-progress-status);">0</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                    <div class="stat-item">
+                        <div id="stat-done" class="stat-value" style="color: var(--low-priority);">0</div>
+                        <div class="stat-label">Done</div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="filter-group">
+                <h4 class="section-title">Sort By</h4>
+                <select id="sort-by">
+                    <option value="creationDate_desc">Newest First</option>
+                    <option value="creationDate_asc">Oldest First</option>
+                    <option value="deadline_asc">Deadline</option>
+                    <option value="priority_desc">Priority</option>
+                </select>
+            </div>
+
+            
+            <div class="filter-group">
+                <h4 class="section-title">Filters</h4>
+                <input type="text" id="text-search" placeholder="Search Title/Notes" aria-label="Search by Title or Notes">
+                <label for="status-filter">Status Filter</label>
+                <select id="status-filter">
+                    <option value="All">All</option>
+                    <option value="Pending">Pending</option>
+                    <option value="InProgress">In Progress</option>
+                    <option value="Done">Done</option>
+                </select>
+                <label for="priority-filter">Priority Filter</label>
+                <select id="priority-filter">
+                    <option value="All">All</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+
+            
+            <div class="filter-group">
+                <h4 class="section-title">Quick Filters</h4>
+                <div class="quick-filters">
+                    <button id="quick-high-priority" class="btn btn-secondary" aria-label="Show only High Priority tasks">High Priority</button>
+                    <button id="quick-due-today" class="btn btn-secondary" aria-label="Show tasks Due Today">Due Today</button>
+                </div>
+            </div>
+
+            
+            <div class="filter-group">
+                <h4 class="section-title">Backup & Restore</h4>
+                <input type="file" id="import-csv" accept=".csv" class="hidden" aria-label="Select CSV file to import">
+                <div class="csv-actions">
+                    <button id="export-csv-btn" class="btn btn-secondary">Export CSV</button>
+                    <button id="import-csv-trigger" class="btn btn-secondary">Import CSV</button>
+                </div>
+                <button id="print-btn" class="btn btn-secondary full-width-btn" style="margin-top: 1rem;">Print List</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="task-modal" class="modal" aria-modal="true" role="dialog" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Task</h3>
+                <button class="close-btn" aria-label="Close modal" title="Shortcut: Escape">&times;</button>
+            </div>
+
+            
+            <div style="display:grid; grid-template-columns: 1fr; gap:1rem;">
+                <form id="task-form" style="min-width:0;">
+                    <input type="hidden" id="task-id">
+                    <label for="title">Title *</label>
+                    <input type="text" id="title" required aria-required="true" placeholder="Enter task title">
+
+                    <label for="description">Description / Notes</label>
+                    <textarea id="description" rows="3" placeholder="Detailed notes or description"></textarea>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <div style="flex: 1;">
+                            <label for="priority">Priority</label>
+                            <select id="priority">
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="status">Status</label>
+                            <select id="status">
+                                <option value="Pending">Pending</option>
+                                <option value="InProgress">In Progress</option>
+                                <option value="Done">Done</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <div style="flex: 1;">
+                            <label for="deadline-date">Deadline Date</label>
+                            <input type="date" id="deadline-date">
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="deadline-time">Deadline Time</label>
+                            <input type="time" id="deadline-time">
+                        </div>
+                    </div>
+
+                    <label for="category">Category / Project</label>
+                    <input type="text" id="category" placeholder="e.g., Work, Personal, Shopping">
+
+                    <label for="attachment">Attachment (Image/File)</label>
+                    <input type="file" id="attachment" accept="image/*">
+
+                    <img id="attachment-preview" alt="Attachment Preview" class="hidden" src="" aria-hidden="true">
+
+                    <button type="button" id="remove-attachment-btn" class="btn btn-secondary hidden" style="margin-top: 0.5rem; margin-bottom: 1rem;">
+                        Remove Attachment
+                    </button>
+
+                    <div class="error-message hidden" id="form-error">Please fill in required fields correctly.</div>
+
+                    <div class="modal-actions">
+                        
+                        <button type="button" id="delete-task-btn" class="btn btn-primary hidden" style="background-color: var(--high-priority); color: white;"
+                            onclick="(function(e){
+                                e.stopImmediatePropagation();
+                                const id = document.getElementById('task-id').value;
+                                if(!id){ alert('No task selected to delete.'); return; }
+                                if(!confirm('Are you sure you want to delete this task?')) return;
+                                const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+                                const remaining = tasks.filter(t => String(t.id) !== String(id));
+                                localStorage.setItem('tasks', JSON.stringify(remaining));
+                                document.getElementById('task-modal').style.display = 'none';
+                                // Reload to re-render the updated list reliably
+                                location.reload();
+                            })(event)">Delete Task</button>
+                        <div class="modal-actions-right">
+                            <button type="button" class="btn btn-secondary close-btn" style="font-size: 1rem;">Cancel</button>
+                            <button type="submit" class="btn btn-primary" id="save-task-btn" aria-label="Save Task" title="Save Task (Ctrl+S)" style="background: linear-gradient(90deg,var(--primary-color), #7c3aed); box-shadow: 0 8px 20px rgba(79,70,229,0.22); padding:0.72rem 1.1rem; display:flex; gap:0.6rem; align-items:center; border-radius:10px;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" style="transform:translateY(-1px);">
+                                    <path d="M9 11.5l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+                                </svg>
+                                <span style="font-weight:800; letter-spacing:0.2px; color:#fff;">Save Task</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+
+                <aside id="task-preview" class="card" style="align-self:start; border-radius:12px; padding:1rem;">
+                    
+
+                    <div class="preview-header">
+                        <div style="min-width:0;">
+                            <div id="preview-title" class="preview-title">Task Title Preview</div>
+                            <div class="preview-badges" aria-hidden="true">
+                                <span id="preview-priority" class="preview-badge badge-priority-Low">Low</span>
+                                <span id="preview-status" class="preview-badge badge-status-Pending">Pending</span>
+                            </div>
+                            <div class="preview-meta" aria-hidden="true">
+                                <span id="preview-category">General</span>
+                                <span id="preview-deadline">No deadline</span>
+                                <span id="preview-created">Created: --</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="preview-desc" class="preview-desc">Short description or notes about the task will appear here. This area supports multi-line content and will truncate gracefully.</div>
+
+                    <div class="preview-attachment" aria-hidden="true">
+                        <img id="preview-img" src="" alt="" style="display:none;">
+                        <div style="flex:1;">
+                            <div style="font-size:0.85rem; color:var(--pending-status); margin-top:0.25rem;" id="preview-attachment-label">No attachment</div>
+                        </div>
+                    </div>
+
+                    <div class="progress" aria-hidden="true" title="Progress indicator">
+                        <i id="preview-progress" style="width:0%"></i>
+                    </div>
+                </aside>
+            </div>
+
+</body>
+    <script src="script.js"></script>
+</html>

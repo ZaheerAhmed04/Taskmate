@@ -1,0 +1,716 @@
+/*
+    ADVANCED CSS STYLES APPLIED
+    - Modern Dark Theme as default
+    - Elevated Card Design with subtle shadows
+    - Smooth hover transitions and refined button styling
+    - Enhanced Focus States for Accessibility
+*/
+/* --- CSS START: Professional Styles and Responsive Layout --- */
+
+/* 1. Global Variables & Theme Definition */
+:root {
+    /* Color Palette - Professional/Dark Default */
+    --primary-color: #4f46e5;       /* Deep Indigo */
+    --primary-hover: #4338ca;
+    --bg-color-light: #f7f7f7;      /* Light Mode Background */
+    --text-color-light: #1f2937;    /* Light Mode Text */
+    --card-bg-light: #ffffff;
+    --border-color-light: #e5e7eb;
+
+    /* Dark Mode Palette */
+    --bg-color-dark: #0f172a;       /* Deep Blue/Black Background */
+    --text-color-dark: #e2e8f0;     /* Off-White Text */
+    --card-bg-dark: #1e293b;        /* Slightly lighter card background */
+    --border-color-dark: #334155;
+
+    /* Status & Priority Colors */
+    --high-priority: #ef4444;       /* Red */
+    --medium-priority: #fb923c;     /* Orange */
+    --low-priority: #22c55e;        /* Green */
+    --done-status: var(--primary-color);
+    --in-progress-status: #facc15;  /* Yellow */
+    --pending-status: #94a3b8;      /* Slate Gray */
+
+    /* Shadows - Elevated and Soft */
+    --shadow-default: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.15), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --shadow-dark: 0 8px 16px rgba(0, 0, 0, 0.6);
+    --shadow-dark-hover: 0 15px 25px rgba(0, 0, 0, 0.8);
+
+    /* Apply Dark Mode Defaults */
+    --bg-color: var(--bg-color-dark);
+    --text-color: var(--text-color-dark);
+    --card-bg: var(--card-bg-dark);
+    --border-color: var(--border-color-dark);
+    --shadow: var(--shadow-dark);
+}
+
+/* Light Mode Override */
+body.light-mode {
+    --bg-color: var(--bg-color-light);
+    --text-color: var(--text-color-light);
+    --card-bg: var(--card-bg-light);
+    --border-color: var(--border-color-light);
+    --shadow: var(--shadow-default);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.4s ease-in-out, color 0.4s ease-in-out;
+    min-height: 10vh;
+    line-height: 1.6;
+}
+
+/* 2. Layout Structure */
+#app {
+    display: flex;
+    flex-direction: column;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem;
+    gap: 1.5rem; /* Consistent gap */
+}
+
+/* Desktop/Tablet Layout */
+@media (min-width: 768px) {
+    #app {
+        flex-direction: row;
+        padding: 2rem;
+    }
+    #controls-panel {
+        order: 2;
+        flex: 0 0 350px; /* Slightly wider controls panel */
+        max-height: calc(100vh - 4rem); /* To keep it visible without scrolling full page */
+        overflow-y: auto;
+    }
+    #task-list-container {
+        order: 1;
+        flex: 1;
+        min-width: 0;
+    }
+    h2 { margin-bottom: 1rem; }
+}
+
+/* 3. Reusable Components (Card, Button, Input) */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease-in-out;
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.btn:focus {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.4);
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background-color: var(--border-color);
+    color: var(--text-color);
+}
+.btn-secondary:hover {
+    background-color: #64748b; /* Slate-500 */
+    color: white;
+}
+.light-mode .btn-secondary:hover {
+    background-color: #cbd5e1; /* Slate-300 */
+}
+
+input[type="text"], input[type="date"], input[type="time"], textarea, select {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none; /* Remove default styling for select/input */
+    -moz-appearance: none;
+    appearance: none;
+}
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.3);
+    outline: none;
+}
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-top: 0.75rem;
+    color: var(--text-color);
+}
+.section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+/* 4. Task Card Styling - Enhanced Design */
+.task-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    cursor: pointer;
+    border-left: 6px solid transparent; /* Thicker priority line */
+    padding: 1.25rem;
+    border-radius: 10px;
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Inner card shadow */
+    margin-bottom: 1rem;
+    transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+.light-mode .task-card:hover {
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.task-checkbox-container {
+    flex-shrink: 0;
+    padding-top: 0.3rem;
+}
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--primary-color); /* Custom accent color */
+}
+
+.task-content {
+    flex-grow: 1;
+}
+
+.task-title {
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+    word-break: break-word;
+}
+.task-card.done .task-title,
+.task-card.done .task-description {
+    text-decoration: line-through;
+    color: var(--pending-status) !important;
+}
+
+.task-meta {
+    font-size: 0.85rem;
+    color: #94a3b8; /* Slate-400 */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+}
+.light-mode .task-meta {
+    color: #6b7280;
+}
+.task-description {
+    font-size: 0.95rem;
+    color: #cbd5e1; /* Slate-300 */
+    margin-top: 0.6rem;
+    max-height: 48px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.light-mode .task-description {
+    color: #4b5563;
+}
+
+/* Priority & Status Badges */
+.badge {
+    display: inline-block;
+    padding: 0.25em 0.7em;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: white;
+    margin-left: 0.75rem;
+    text-transform: uppercase;
+}
+.priority-badge-High { background-color: var(--high-priority); }
+.priority-badge-Medium { background-color: var(--medium-priority); }
+.priority-badge-Low { background-color: var(--low-priority); }
+.status-badge-Pending { background-color: var(--pending-status); }
+.status-badge-InProgress { background-color: var(--in-progress-status); }
+.status-badge-Done { background-color: var(--done-status); }
+
+/* Priority Color Coding Border */
+.priority-High { border-color: var(--high-priority); }
+.priority-Medium { border-color: var(--medium-priority); }
+.priority-Low { border-color: var(--low-priority); }
+
+
+/* 5. Controls Panel/Stats Styling */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+.stat-item {
+    padding: 1rem 0.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: rgba(255, 255, 255, 0.05); /* subtle background for dark mode stats */
+}
+.light-mode .stat-item {
+    background-color: var(--card-bg-light);
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--pending-status);
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+}
+.csv-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+.quick-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* 6. Modal Styling - Smooth and Elevated */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* Darker backdrop */
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 1rem;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+}
+.modal.active {
+    opacity: 1;
+    display: flex;
+}
+.modal-content {
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 16px;
+    max-width: 650px;
+    width: 100%;
+    max-height: 95vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.modal.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--pending-status);
+    line-height: 1;
+    transition: color 0.2s;
+}
+.close-btn:hover {
+    color: var(--high-priority);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+.modal-actions-right {
+    display: flex;
+    gap: 0.75rem;
+}
+.error-message {
+    color: var(--high-priority);
+    font-size: 0.9rem;
+    margin-top: -0.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+#attachment-preview {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--border-color);
+}
+.full-width-btn { width: 100%; margin-bottom: 1rem; }
+
+/* 7. Print Styles */
+@media print {
+    /* (Kept existing print styles for functionality) */
+    body {
+        background-color: #fff !important;
+        color: #000 !important;
+        padding: 0;
+        margin: 0;
+    }
+    #controls-panel,
+    .modal,
+    #add-task-btn,
+    .task-checkbox-container,
+    .modal-actions {
+        display: none !important;
+    }
+    #app {
+        flex-direction: column !important;
+        padding: 1rem !important;
+    }
+    .task-card {
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+        margin-bottom: 0.5rem;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 1rem;
+        border-left: 5px solid #000 !important;
+    }
+    .task-card.done .task-title {
+        text-decoration: line-through;
+    }
+    .badge {
+        color: #000;
+        border: 1px solid #000;
+        background-color: transparent !important;
+    }
+}
+/* --- CSS END --- */
+
+/* Enhanced visual styling for tasks rendered into #task-list */
+                    /* Card layout */
+                    #task-list .card {
+                        display: flex;
+                        gap: 1rem;
+                        align-items: flex-start;
+                        padding: 1rem;
+                        border-radius: 12px;
+                        border-left: 6px solid transparent;
+                        background-color: var(--card-bg);
+                        box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+                        transition: transform 0.18s ease, box-shadow 0.18s ease;
+                        cursor: pointer;
+                        overflow: hidden;
+                        color: var(--text-color);
+                    }
+                    #task-list .card:hover {
+                        transform: translateY(-4px);
+                        box-shadow: var(--shadow-hover);
+                    }
+
+                    /* Titles / descriptions */
+                    #task-list .card h4,
+                    #task-list .card .task-title {
+                        font-size: 1.1rem;
+                        font-weight: 800;
+                        margin: 0 0 0.35rem 0;
+                        color: var(--text-color);
+                        min-width: 0;
+                    }
+                    #task-list .card p:first-of-type,
+                    #task-list .card .task-description {
+                        color: var(--pending-status);
+                        margin: 0 0 0.45rem 0;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        display: -webkit-box;
+                        -webkit-line-clamp: 2;
+                        line-clamp: 2;
+                        -webkit-box-orient: vertical;
+                    }
+                    #task-list .card .task-meta,
+                    #task-list .card p.meta {
+                        font-size: 0.85rem;
+                        color: #94a3b8;
+                        display: flex;
+                        gap: 0.75rem;
+                        align-items: center;
+                        margin-top: 0.2rem;
+                    }
+           /* responsive attachment preview used in modal and for saved tasks */
+               /* Ensure modal preview is responsive */
+                        #attachment-preview {
+                            max-width: 160px;
+                            width: 100%;
+                            height: auto;
+                            object-fit: cover;
+                            border-radius: 8px;
+                            display: block;
+                            margin-top: 0.5rem;
+                            border: 1px solid var(--border-color);
+                        }
+
+                        /* Make attachments rendered in the task list fully responsive and constrained */
+                        #task-list .card img,
+                        #task-list .task-attachment img {
+                            max-width: 100%;
+                            height: auto;
+                            object-fit: cover;
+                            display: block;
+                            border-radius: 8px;
+                            border: 1px solid var(--border-color);
+                            box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+                            max-height: 400px;
+                            width: auto;
+                        }
+
+                        @media (max-width: 640px) {
+                            #task-list .card img,
+                            #task-list .task-attachment img {
+                                width: 100%;
+                                max-height: 360px;
+                            }
+                        }
+                        @media (min-width: 900px) {
+                            #task-list .card img,
+                            #task-list .task-attachment img {
+                                width: auto;
+                                max-width: 120px;
+                                max-height: 120px;
+                            }
+                        }
+
+                    /* Responsive image handling (defaults for desktop/tablet) */
+                    #task-list .card img {
+                        width: 84px;
+                        height: 84px;
+                        flex: 0 0 84px;
+                        object-fit: cover;
+                        border-radius: 8px;
+                        display: block;
+                        border: 1px solid var(--border-color);
+                        box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+                    }
+
+                    /* Larger thumbnails on wide screens */
+                    @media (min-width: 900px) {
+                        #task-list .card img {
+                            width: 120px;
+                            height: 90px;
+                            flex: 0 0 120px;
+                            max-height: 120px;
+                        }
+                    }
+
+                    /* Mobile: stack and let image become full-width and scale */
+                    @media (max-width: 640px) {
+                        #task-list .card {
+                            flex-direction: column;
+                            align-items: stretch;
+                        }
+                        #task-list .card img {
+                            width: 100%;
+                            height: auto;
+                            flex: 0 0 auto;
+                            max-height: 360px;
+                        }
+                        #task-list .card p:first-of-type,
+                        #task-list .card .task-description {
+                            -webkit-line-clamp: 3;
+                            line-clamp: 3;
+                        }
+                    }
+
+                    /* Badges */
+                    #task-list .card .badge {
+                        font-size: 0.72rem;
+                        padding: 0.25em 0.6em;
+                        border-radius: 999px;
+                        font-weight: 700;
+                        color: #fff;
+                        text-transform: uppercase;
+                    }
+                    #task-list .card .priority-badge-High { background: var(--high-priority); }
+                    #task-list .card .priority-badge-Medium { background: var(--medium-priority); color: #111; }
+                    #task-list .card .priority-badge-Low { background: var(--low-priority); color: #042e14; }
+
+                    /* Left border hint for priority */
+                    #task-list .card.priority-High { border-left-color: var(--high-priority); }
+                    #task-list .card.priority-Medium { border-left-color: var(--medium-priority); }
+                    #task-list .card.priority-Low { border-left-color: var(--low-priority); }
+                /* end of task-list styles */
+                
+                /* --- Preview Panel Styling --- */
+.preview-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color, #444);
+    background: var(--card-bg, #1e1e1e);
+    border-radius: 12px 12px 0 0;
+}
+
+/* Task Title */
+.preview-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary, #fff);
+    margin-bottom: 0.3rem;
+}
+
+/* Priority + Status Badges */
+.preview-badges {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.preview-badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 1rem;
+    text-transform: capitalize;
+}
+
+/* Badge Colors */
+.badge-priority-Low {
+    background-color: #2d8659;
+    color: #e5ffe5;
+}
+.badge-priority-High {
+    background-color: #c0392b;
+    color: #fff;
+}
+.badge-status-Pending {
+    background-color: #f39c12;
+    color: #fff;
+}
+.badge-status-Completed {
+    background-color: #27ae60;
+    color: #fff;
+}
+
+/* Meta Info */
+.preview-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted, #aaa);
+    margin-top: 0.4rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Description */
+.preview-desc {
+    padding: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-secondary, #ccc);
+    background: var(--card-bg, #1e1e1e);
+    border-bottom: 1px solid var(--border-color, #333);
+    border-radius: 0 0 12px 12px;
+    white-space: pre-wrap;
+}
+
+/* Attachment Section */
+.preview-attachment {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-top: 1px solid var(--border-color, #333);
+    background: var(--card-bg, #1e1e1e);
+}
+
+.preview-attachment img {
+    width: 70px;
+    height: 70px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid var(--border-color, #444);
+}
+
+/* Progress Bar */
+.progress {
+    width: 100%;
+    height: 6px;
+    border-radius: 4px;
+    background: #333;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+.progress i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
